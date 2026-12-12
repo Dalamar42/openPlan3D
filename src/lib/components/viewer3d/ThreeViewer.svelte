@@ -23,6 +23,7 @@
   import { assembleFloorStack } from '$lib/utils/floorStack';
   import { setFloorCameraPose } from '$lib/utils/floorCamera';
   import { frameScene } from '$lib/utils/frameScene';
+  import { fitSunShadow, sunDirectionFrom } from '$lib/utils/sunShadow';
   import { updateOrbitDamping } from '$lib/utils/orbitDamping';
   import { portableRenderSceneJSON } from '$lib/utils/portableRenderScene';
   import { sceneSignature } from '$lib/utils/sceneSignature';
@@ -104,6 +105,10 @@
   let ambientLight: THREE.AmbientLight;
   let hemiLight: THREE.HemisphereLight;
   let sunLight: THREE.DirectionalLight;
+  // Points from the plan toward the sun. The light and its shadow camera follow
+  // the plan's bounds, so only the direction is state.
+  const sunDirection = new THREE.Vector3(500, 1200, 800).normalize();
+  const contentBounds = new THREE.Box3();
   let fillLight: THREE.DirectionalLight;
   let rimLight: THREE.DirectionalLight;
   let skyCanvas: HTMLCanvasElement;
@@ -563,14 +568,8 @@
 
   function updateSunPosition() {
     if (!sunLight) return;
-    const azRad = (sunAzimuth * Math.PI) / 180;
-    const elRad = (sunElevation * Math.PI) / 180;
-    const dist = 1500;
-    sunLight.position.set(
-      dist * Math.cos(elRad) * Math.sin(azRad),
-      dist * Math.sin(elRad),
-      dist * Math.cos(elRad) * Math.cos(azRad)
-    );
+    sunDirectionFrom(sunAzimuth, sunElevation, sunDirection);
+    fitSunShadow(sunLight, contentBounds, sunDirection);
     markSceneDirty();
   }
 
@@ -955,15 +954,11 @@
 
     // Key light (sun)
     sunLight = new THREE.DirectionalLight(0xfff8e7, 1.0);
-    sunLight.position.set(500, 1200, 800);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 1024;
     sunLight.shadow.mapSize.height = 1024;
-    sunLight.shadow.camera.left = -1500;
-    sunLight.shadow.camera.right = 1500;
-    sunLight.shadow.camera.top = 1500;
-    sunLight.shadow.camera.bottom = -1500;
     sunLight.shadow.bias = -0.0005;
+    fitSunShadow(sunLight, contentBounds, sunDirection);
     scene.add(sunLight);
 
     // Fill light — softer, opposite side to reduce harsh shadows
@@ -1009,9 +1004,11 @@
     }
   }
 
-  function autoCenterCamera() {
-    frameScene(camera, new THREE.Box3().setFromObject(wallGroup), controls.target);
+  function fitCameraAndSun() {
+    contentBounds.setFromObject(wallGroup);
+    frameScene(camera, contentBounds, controls.target);
     controls.update();
+    fitSunShadow(sunLight, contentBounds, sunDirection);
   }
 
   /** Generate a wall texture. wallWidth/wallHeight in cm to set proper tiling. */
@@ -1656,7 +1653,7 @@
     buildColumns(floor);
 
     applyWallTransparency();
-    autoCenterCamera();
+    fitCameraAndSun();
   }
 
   /** Build all floors stacked vertically in 3D */
@@ -1680,7 +1677,7 @@
     floorPlane.constant = -activeFloorElevation;
     // Keep the presentation ground below basements as well as above-ground floors.
     sceneGround.position.y = Math.min(0, ...entries.map(entry => entry.yOffset)) - 1;
-    autoCenterCamera();
+    fitCameraAndSun();
   }
 
   function addFloorLabel(name: string, yOffset: number, labelX: number, labelZ: number) {

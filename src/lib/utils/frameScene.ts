@@ -1,11 +1,12 @@
 import { Box3, PerspectiveCamera, Vector3 } from 'three';
 
+/** Stand-in content for an empty floor: one room-sized box at the origin. */
+export const EMPTY_PLAN_BOUNDS: Readonly<Box3> = new Box3(new Vector3(-200, 0, -200), new Vector3(200, 280, 200));
+
 /** Fit every corner using the camera's horizontal and vertical field of view. */
 export function frameScene(camera: PerspectiveCamera, bounds: Box3, target: Vector3,
   { view = 'perspective', verticalInset = 0 }: { view?: 'perspective' | 'top-down'; verticalInset?: number } = {}) {
-  const box = bounds.isEmpty()
-    ? new Box3(new Vector3(-200, 0, -200), new Vector3(200, 280, 200))
-    : bounds;
+  const box = bounds.isEmpty() ? EMPTY_PLAN_BOUNDS : bounds;
   box.getCenter(target);
   // Stay just off the pole so camera.up and the viewing direction have a stable
   // cross product, including after OrbitControls clamps its polar angle.
