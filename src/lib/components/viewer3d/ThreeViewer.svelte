@@ -35,6 +35,7 @@
   import { createWallHighlight } from '$lib/utils/wallHighlight';
   import { disposeModel, ownTexture } from '$lib/utils/furnitureModelResources';
   import { createFurnitureModelWithGLB, createPlacedFurnitureModel } from '$lib/utils/furnitureModelLoader';
+  import { reflectEnvironment } from '$lib/utils/metalReflections';
   import { addFurniture } from '$lib/stores/project';
   import { detectRooms, resolveRoomGeometry, getRoomPolygon, roomCentroid, roomLabelPosition } from '$lib/utils/roomDetection';
   import { getMaterial } from '$lib/utils/materials';
@@ -113,6 +114,7 @@
   let rimLight: THREE.DirectionalLight;
   let skyCanvas: HTMLCanvasElement;
   let skyTexture: THREE.CanvasTexture;
+  let skyEnvironment: THREE.CanvasTexture;
 
   // Interior Camera placement
   let cameraPlacementMode = $state(false);
@@ -371,6 +373,7 @@
     cameraHelper.add(target);
 
     cameraHelper.position.y = activeFloorElevation;
+    reflectEnvironment(cameraHelper, skyEnvironment);
     wallGroup.add(cameraHelper);
     markSceneDirty();
   }
@@ -590,6 +593,17 @@
     cx.fillStyle = grad;
     cx.fillRect(0, 0, 4, 512);
     skyTexture.needsUpdate = true;
+    drawSkyEnvironment();
+    // Each renderer keeps its prefiltered environment until the source texture is disposed.
+    skyEnvironment.dispose();
+    skyEnvironment.needsUpdate = true;
+  }
+
+  /** Copy the sky into the environment canvas. PMREM sizes its cube faces at a quarter
+   * of an equirect map's width, so the 4 px sky would give an empty environment. */
+  function drawSkyEnvironment() {
+    const canvas = skyEnvironment.image as HTMLCanvasElement;
+    canvas.getContext('2d')!.drawImage(skyCanvas, 0, 0, canvas.width, canvas.height);
   }
 
   function applyTimePreset(preset: 'morning' | 'noon' | 'evening' | 'night') {
@@ -612,6 +626,8 @@
     if (fillLight) fillLight.intensity = preset === 'night' ? 0.05 : 0.4;
     if (rimLight) rimLight.intensity = preset === 'night' ? 0.05 : 0.25;
     updateSkyGradient(p.skyTop, p.skyMid, p.skyHorizon);
+    // The camera preview draws only on request, so redraw it with the new sky and lights.
+    cameraPreviewDirty = true;
   }
 
   const WALL_THICKNESS = 15;
@@ -723,6 +739,18 @@
     // Use as scene background (maps onto equirectangular projection)
     skyTexture.mapping = THREE.EquirectangularReflectionMapping;
     scene.background = skyTexture;
+    // The sky that metal materials reflect (see reflectEnvironment), decoded as sRGB to
+    // linear radiance. Each renderer prefilters it (PMREM) on its first draw and samples
+    // only that, so it needs no mipmaps. Not an ownTexture: disposing a furniture model
+    // must not dispose the shared environment.
+    const environmentCanvas = document.createElement('canvas');
+    environmentCanvas.width = 256; environmentCanvas.height = 128;
+    skyEnvironment = new THREE.CanvasTexture(environmentCanvas);
+    skyEnvironment.colorSpace = THREE.SRGBColorSpace;
+    skyEnvironment.mapping = THREE.EquirectangularReflectionMapping;
+    skyEnvironment.generateMipmaps = false;
+    skyEnvironment.minFilter = THREE.LinearFilter;
+    drawSkyEnvironment();
 
     // Ground plane — textured concrete with grid overlay
     const groundSize = 40000;
@@ -985,11 +1013,19 @@
     scene.add(wallGroup);
   }
 
+  /** A loaded model replaces a furniture item's fallback after the scene was built. */
+  function onFurnitureLoaded(model: THREE.Group) {
+    reflectEnvironment(model, skyEnvironment);
+    markSceneDirty();
+    cameraPreviewDirty = true;
+  }
+
   function createGhostPreview(catalogId: string) {
     removeGhostPreview();
     const cat = getCatalogItem(catalogId);
     if (!cat || cat.symbol) return;
-    const model = createFurnitureModelWithGLB(catalogId, cat, markSceneDirty, { ghost: true });
+    const model = createFurnitureModelWithGLB(catalogId, cat, onFurnitureLoaded, { ghost: true });
+    reflectEnvironment(model, skyEnvironment);
     model.visible = false;
     ghostGroup = model;
     scene.add(ghostGroup);
@@ -1497,7 +1533,7 @@
 
     // Furniture
     for (const fi of floor.furniture) {
-      const model = createPlacedFurnitureModel(fi, markSceneDirty, get(currentProject) ?? undefined);
+      const model = createPlacedFurnitureModel(fi, onFurnitureLoaded, get(currentProject) ?? undefined);
       if (model) wallGroup.add(model);
     }
 
@@ -1802,6 +1838,7 @@
       sceneGround.position.y = -1;
       buildWalls(currentFloor);
     }
+    reflectEnvironment(wallGroup, skyEnvironment);
     wallHighlight.apply(wallMeshMap, selectedWallId3D);
     if (walkingPosition && walkingRotation) {
       camera.position.copy(walkingPosition);
@@ -2044,6 +2081,7 @@
       wallHighlight.clear();
       removeGhostPreview();
       skyTexture.dispose();
+      skyEnvironment.dispose();
       sunLight.shadow.dispose();
       clearGroup(scene);
       wallMeshMap.clear();
