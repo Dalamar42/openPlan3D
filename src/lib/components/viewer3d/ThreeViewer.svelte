@@ -638,6 +638,17 @@
     return tex;
   }
 
+  /** Tile a floor or wall texture repeatX × repeatY times across its surface.
+   * Anisotropic filtering at the renderer's maximum keeps the surface sharp when
+   * the camera sees it at a grazing angle. */
+  function tileSurface<T extends THREE.Texture>(tex: T, repeatX: number, repeatY: number): T {
+    ownTexture(tex);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(repeatX, repeatY);
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return tex;
+  }
+
   // Create a canvas-based floor texture
   function createFloorTexture(): THREE.CanvasTexture {
     const size = 256;
@@ -657,10 +668,7 @@
         cx.strokeRect(x + offset, y, 62, 30);
       }
     }
-    const tex = colorTexture(c);
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(10, 10);
-    return tex;
+    return tileSurface(colorTexture(c), 10, 10);
   }
 
   function exitWalkthroughMode() {
@@ -743,6 +751,17 @@
     skyEnvironment.minFilter = THREE.LinearFilter;
     drawSkyEnvironment(defaultSky);
 
+    // The ground texture below reads the renderer's maximum anisotropy.
+    renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    renderer.domElement.dataset.plan3dCanvas = 'true';
+    container.appendChild(renderer.domElement);
+
     // Ground plane — textured concrete with grid overlay
     const groundSize = 40000;
     const groundGeo = new THREE.PlaneGeometry(groundSize, groundSize);
@@ -780,9 +799,7 @@
     for (let y = 0; y <= 1024; y += gridStep * 4) {
       gctx.beginPath(); gctx.moveTo(0, y); gctx.lineTo(1024, y); gctx.stroke();
     }
-    const groundTex = colorTexture(groundCanvas);
-    groundTex.wrapS = groundTex.wrapT = THREE.RepeatWrapping;
-    groundTex.repeat.set(groundSize / 4000, groundSize / 4000);
+    const groundTex = tileSurface(colorTexture(groundCanvas), groundSize / 4000, groundSize / 4000);
     const groundMat = new THREE.MeshStandardMaterial({
       map: groundTex,
       roughness: 0.92,
@@ -800,16 +817,6 @@
 
     camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 1, 20000);
     camera.position.set(800, 600, 800);
-
-    renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
-    renderer.domElement.dataset.plan3dCanvas = 'true';
-    container.appendChild(renderer.domElement);
 
     controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -1057,12 +1064,7 @@
    * The photo's normal and AO/roughness maps, once loaded, shade its colour map. */
   function tiledMaterial(surface: TextureSurface, width: number, height: number, params: THREE.MeshStandardMaterialParameters): THREE.MeshStandardMaterial {
     const tileSizeCm = 200;
-    const tile = <T extends THREE.Texture>(tex: T): T => {
-      ownTexture(tex);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(width / tileSizeCm, height / tileSizeCm);
-      return tex;
-    };
+    const tile = <T extends THREE.Texture>(tex: T): T => tileSurface(tex, width / tileSizeCm, height / tileSizeCm);
     // Only the colour map is sRGB. The normal and AO/roughness maps hold linear data.
     const material = new THREE.MeshStandardMaterial({ ...params, map: tile(colorTexture(surface.canvas)) });
     if (!surface.maps) return material;
