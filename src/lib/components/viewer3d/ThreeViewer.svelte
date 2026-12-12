@@ -629,6 +629,15 @@
   const WALL_THICKNESS = 15;
   const BASEBOARD_HEIGHT = 8;
 
+  /** Wrap a canvas of sRGB colour (CSS fills or a photo) as a colour texture.
+   * The sRGB tag makes the renderer decode it to linear before lighting,
+   * the same way it decodes a material's CSS colour. */
+  function colorTexture(canvas: HTMLCanvasElement): THREE.CanvasTexture {
+    const tex = ownTexture(new THREE.CanvasTexture(canvas));
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
   // Create a canvas-based floor texture
   function createFloorTexture(): THREE.CanvasTexture {
     const size = 256;
@@ -648,7 +657,7 @@
         cx.strokeRect(x + offset, y, 62, 30);
       }
     }
-    const tex = ownTexture(new THREE.CanvasTexture(c));
+    const tex = colorTexture(c);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(10, 10);
     return tex;
@@ -771,7 +780,7 @@
     for (let y = 0; y <= 1024; y += gridStep * 4) {
       gctx.beginPath(); gctx.moveTo(0, y); gctx.lineTo(1024, y); gctx.stroke();
     }
-    const groundTex = ownTexture(new THREE.CanvasTexture(groundCanvas));
+    const groundTex = colorTexture(groundCanvas);
     groundTex.wrapS = groundTex.wrapT = THREE.RepeatWrapping;
     groundTex.repeat.set(groundSize / 4000, groundSize / 4000);
     const groundMat = new THREE.MeshStandardMaterial({
@@ -1054,7 +1063,8 @@
       tex.repeat.set(width / tileSizeCm, height / tileSizeCm);
       return tex;
     };
-    const material = new THREE.MeshStandardMaterial({ ...params, map: tile(new THREE.CanvasTexture(surface.canvas)) });
+    // Only the colour map is sRGB. The normal and AO/roughness maps hold linear data.
+    const material = new THREE.MeshStandardMaterial({ ...params, map: tile(colorTexture(surface.canvas)) });
     if (!surface.maps) return material;
     const detail = (image: HTMLImageElement) => {
       const tex = tile(new THREE.Texture());
@@ -1653,7 +1663,7 @@
       ctx2.fillStyle = '#d1d5db';
       ctx2.fillText(formatArea(room.area, get(projectSettings).units), 128, 50);
 
-      const tex = ownTexture(new THREE.CanvasTexture(canvas));
+      const tex = colorTexture(canvas);
       const spriteMat = new THREE.SpriteMaterial({ map: tex, transparent: true });
       const sprite = new THREE.Sprite(spriteMat);
       sprite.position.set(centroid.x, 30, centroid.y);
@@ -1724,7 +1734,7 @@
     ctx.textAlign = 'center';
     ctx.fillText(name, 128, 32);
 
-    const tex = ownTexture(new THREE.CanvasTexture(canvas));
+    const tex = colorTexture(canvas);
     const spriteMat = new THREE.SpriteMaterial({ map: tex, transparent: true });
     const sprite = new THREE.Sprite(spriteMat);
 
