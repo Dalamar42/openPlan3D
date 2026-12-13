@@ -27,3 +27,12 @@ All textures from [ambientCG](https://ambientcg.com/) — CC0 1.0 Universal (Pub
 - `floor-vinyl.webp` — WoodFloor024 (1K Color)
 
 Distributed as WebP at the original pixel dimensions, encoded with `cwebp -q 82 -m 6 -metadata none`. Source artwork and licenses are unchanged.
+
+## Surface Maps
+
+Each colour texture above has two maps derived from the same ambientCG asset, also CC0 1.0:
+
+- `normal-<name>.webp` — the asset's NormalGL map.
+- `arm-<name>.webp` — AmbientOcclusion in red (white when the asset has none) and Roughness in green.
+
+`tooling/texture-maps.py` derives them. `docs/texture-provenance.json` records the source archive and member SHA-256 of each map.

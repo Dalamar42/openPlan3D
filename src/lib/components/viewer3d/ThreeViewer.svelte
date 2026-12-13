@@ -39,7 +39,8 @@
   import { addFurniture } from '$lib/stores/project';
   import { detectRooms, resolveRoomGeometry, getRoomPolygon, roomCentroid, roomLabelPosition } from '$lib/utils/roomDetection';
   import { getMaterial } from '$lib/utils/materials';
-  import { getWallTextureCanvas, getFloorTextureCanvas, setTextureLoadCallback } from '$lib/utils/textureGenerator';
+  import { getWallSurface, getFloorSurface, setTextureLoadCallback, type TextureSurface } from '$lib/utils/textureGenerator';
+  import { createSkyDome, type SkyStop } from '$lib/utils/skyDome';
 
   let container: HTMLDivElement;
   let renderer: THREE.WebGLRenderer;
@@ -112,8 +113,7 @@
   const contentBounds = new THREE.Box3();
   let fillLight: THREE.DirectionalLight;
   let rimLight: THREE.DirectionalLight;
-  let skyCanvas: HTMLCanvasElement;
-  let skyTexture: THREE.CanvasTexture;
+  let sky: ReturnType<typeof createSkyDome>;
   let skyEnvironment: THREE.CanvasTexture;
 
   // Interior Camera placement
@@ -582,28 +582,24 @@
   }
 
   function updateSkyGradient(topColor: string, midColor: string, horizonColor: string) {
-    if (!skyCanvas || !skyTexture) return;
-    const cx = skyCanvas.getContext('2d')!;
-    const grad = cx.createLinearGradient(0, 0, 0, 512);
-    grad.addColorStop(0, topColor);
-    grad.addColorStop(0.4, midColor);
-    grad.addColorStop(0.55, horizonColor);
-    grad.addColorStop(0.7, '#d4cfc4');
-    grad.addColorStop(1.0, '#b8b0a0');
-    cx.fillStyle = grad;
-    cx.fillRect(0, 0, 4, 512);
-    skyTexture.needsUpdate = true;
-    drawSkyEnvironment();
+    const stops: SkyStop[] = [[0, topColor], [0.4, midColor], [0.55, horizonColor], [0.7, '#d4cfc4'], [1.0, '#b8b0a0']];
+    sky?.setStops(stops);
+    if (!skyEnvironment) return;
+    drawSkyEnvironment(stops);
     // Each renderer keeps its prefiltered environment until the source texture is disposed.
     skyEnvironment.dispose();
     skyEnvironment.needsUpdate = true;
   }
 
-  /** Copy the sky into the environment canvas. PMREM sizes its cube faces at a quarter
-   * of an equirect map's width, so the 4 px sky would give an empty environment. */
-  function drawSkyEnvironment() {
+  /** Paint the sky gradient into the environment canvas. PMREM sizes its cube faces at
+   * a quarter of an equirect map's width, so the canvas is 256 px wide. */
+  function drawSkyEnvironment(stops: readonly SkyStop[]) {
     const canvas = skyEnvironment.image as HTMLCanvasElement;
-    canvas.getContext('2d')!.drawImage(skyCanvas, 0, 0, canvas.width, canvas.height);
+    const cx = canvas.getContext('2d')!;
+    const grad = cx.createLinearGradient(0, 0, 0, canvas.height);
+    for (const [offset, color] of stops) grad.addColorStop(offset, color);
+    cx.fillStyle = grad;
+    cx.fillRect(0, 0, canvas.width, canvas.height);
   }
 
   function applyTimePreset(preset: 'morning' | 'noon' | 'evening' | 'night') {
@@ -722,23 +718,9 @@
   function init() {
     scene = new THREE.Scene();
 
-    // Sky dome — hemisphere with gradient texture mapped inside
-    skyCanvas = document.createElement('canvas');
-    skyCanvas.width = 4; skyCanvas.height = 512;
-    const cx = skyCanvas.getContext('2d')!;
-    const grad = cx.createLinearGradient(0, 0, 0, 512);
-    grad.addColorStop(0, '#4a90d9');
-    grad.addColorStop(0.3, '#87ceeb');
-    grad.addColorStop(0.5, '#b8ddf0');
-    grad.addColorStop(0.55, '#f0ece4');
-    grad.addColorStop(0.7, '#d4cfc4');
-    grad.addColorStop(1.0, '#b8b0a0');
-    cx.fillStyle = grad;
-    cx.fillRect(0, 0, 4, 512);
-    skyTexture = ownTexture(new THREE.CanvasTexture(skyCanvas));
-    // Use as scene background (maps onto equirectangular projection)
-    skyTexture.mapping = THREE.EquirectangularReflectionMapping;
-    scene.background = skyTexture;
+    const defaultSky: SkyStop[] = [[0, '#4a90d9'], [0.3, '#87ceeb'], [0.5, '#b8ddf0'], [0.55, '#f0ece4'], [0.7, '#d4cfc4'], [1.0, '#b8b0a0']];
+    sky = createSkyDome(defaultSky);
+    scene.add(sky.mesh);
     // The sky that metal materials reflect (see reflectEnvironment), decoded as sRGB to
     // linear radiance. Each renderer prefilters it (PMREM) on its first draw and samples
     // only that, so it needs no mipmaps. Not an ownTexture: disposing a furniture model
@@ -750,7 +732,7 @@
     skyEnvironment.mapping = THREE.EquirectangularReflectionMapping;
     skyEnvironment.generateMipmaps = false;
     skyEnvironment.minFilter = THREE.LinearFilter;
-    drawSkyEnvironment();
+    drawSkyEnvironment(defaultSky);
 
     // Ground plane — textured concrete with grid overlay
     const groundSize = 40000;
@@ -1047,25 +1029,46 @@
     fitSunShadow(sunLight, contentBounds, sunDirection);
   }
 
-  /** Generate a wall texture. wallWidth/wallHeight in cm to set proper tiling. */
-  function generateWallTexture(textureId: string, color: string, wallWidth: number = 300, wallHeight: number = 280): THREE.CanvasTexture {
-    const canvas = getWallTextureCanvas(textureId, color);
-    if (!canvas) {
-      const c = document.createElement('canvas');
-      c.width = 64; c.height = 64;
-      const cx = c.getContext('2d')!;
-      cx.fillStyle = color;
-      cx.fillRect(0, 0, 64, 64);
-      const tex = ownTexture(new THREE.CanvasTexture(c));
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      return tex;
-    }
-    const tex = ownTexture(new THREE.CanvasTexture(canvas));
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    // Each texture tile covers ~200cm of real wall
+  /** A wall texture's canvas and maps, or a plain fill of the wall colour for an unknown texture id. */
+  function wallSurface(textureId: string, color: string): TextureSurface {
+    const surface = getWallSurface(textureId, color);
+    if (surface) return surface;
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 64;
+    const cx = c.getContext('2d')!;
+    cx.fillStyle = color;
+    cx.fillRect(0, 0, 64, 64);
+    return { canvas: c, maps: null };
+  }
+
+  // One Source per map image: every wall and floor that uses a map shares one GPU upload.
+  const mapSources = new WeakMap<HTMLImageElement, THREE.Source<HTMLImageElement>>();
+
+  /** A textured material that tiles every 200 cm of a width × height (cm) surface.
+   * The photo's normal and AO/roughness maps, once loaded, shade its colour map. */
+  function tiledMaterial(surface: TextureSurface, width: number, height: number, params: THREE.MeshStandardMaterialParameters): THREE.MeshStandardMaterial {
     const tileSizeCm = 200;
-    tex.repeat.set(wallWidth / tileSizeCm, wallHeight / tileSizeCm);
-    return tex;
+    const tile = <T extends THREE.Texture>(tex: T): T => {
+      ownTexture(tex);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(width / tileSizeCm, height / tileSizeCm);
+      return tex;
+    };
+    const material = new THREE.MeshStandardMaterial({ ...params, map: tile(new THREE.CanvasTexture(surface.canvas)) });
+    if (!surface.maps) return material;
+    const detail = (image: HTMLImageElement) => {
+      const tex = tile(new THREE.Texture());
+      let source = mapSources.get(image);
+      if (!source) mapSources.set(image, source = new THREE.Source(image));
+      tex.source = source;
+      tex.needsUpdate = true;
+      return tex;
+    };
+    material.normalMap = detail(surface.maps.normal);
+    material.aoMap = material.roughnessMap = detail(surface.maps.arm);
+    // The map carries the surface's measured roughness, so it replaces the scalar.
+    material.roughness = 1;
+    return material;
   }
 
   function buildStraightStairRun(group: THREE.Group, mat: THREE.MeshStandardMaterial, sideMat: THREE.MeshStandardMaterial, width: number, depth: number, riserCount: number, riserHeight: number, offsetX: number, offsetY: number, offsetZ: number) {
@@ -1250,8 +1253,7 @@
       function resolveWallMat(color: string | undefined, texture: string | undefined, fallback: THREE.MeshStandardMaterial, isInterior: boolean = false): THREE.MeshStandardMaterial {
         const polyOff = isInterior ? { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 } : {};
         if (texture) {
-          const tex = generateWallTexture(texture, color || '#888888', wLen, wall.height);
-          return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, ...polyOff });
+          return tiledMaterial(wallSurface(texture, color || '#888888'), wLen, wall.height, { roughness: 0.85, ...polyOff });
         }
         if (color && !DEFAULT_2D_COLORS.includes(color.toLowerCase())) {
           return new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: 0.9, ...polyOff });
@@ -1274,9 +1276,8 @@
       if (extTex || wall.exteriorColor) {
         exteriorMat = resolveWallMat(wall.exteriorColor, extTex, defaultExteriorMat);
       } else if (wall.texture) {
-        const extTex = generateWallTexture(wall.texture, wall.color || '#888888', wLen, wall.height);
-        exteriorMat = new THREE.MeshStandardMaterial({ map: extTex, roughness: 0.85 });
-      } else if (wall.color && !DEFAULT_2D_COLORS.includes(wall.color.toLowerCase())) {
+        exteriorMat = resolveWallMat(wall.color, wall.texture, defaultExteriorMat);
+      } else if (wall.color &&!DEFAULT_2D_COLORS.includes(wall.color.toLowerCase())) {
         const c = new THREE.Color(wall.color).offsetHSL(0, -0.05, -0.1);
         exteriorMat = new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
       } else {
@@ -1600,15 +1601,10 @@
         });
       } else if (room.floorTexture) {
         const floorMat = getMaterial(room.floorTexture);
-        const floorCanvas = getFloorTextureCanvas(room.floorTexture);
-        if (floorCanvas) {
-          const tex = ownTexture(new THREE.CanvasTexture(floorCanvas));
-          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-          // Tile every 200cm — now UVs are 0-1, so repeat = room size / tile size
-          const tileSizeCm = 200;
-          tex.repeat.set(roomW / tileSizeCm, roomH / tileSizeCm);
-          material = new THREE.MeshStandardMaterial({
-            map: tex,
+        const floorSurface = getFloorSurface(room.floorTexture);
+        if (floorSurface) {
+          // UVs are 0-1 across the room bounds, so the room size sets the tiling.
+          material = tiledMaterial(floorSurface, roomW, roomH, {
             roughness: floorMat.roughness ?? 0.8,
             transparent: false,
             opacity: 1.0
@@ -2080,7 +2076,6 @@
       releaseCameraPreview();
       wallHighlight.clear();
       removeGhostPreview();
-      skyTexture.dispose();
       skyEnvironment.dispose();
       sunLight.shadow.dispose();
       clearGroup(scene);

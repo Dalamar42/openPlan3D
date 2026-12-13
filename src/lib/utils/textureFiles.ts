@@ -24,3 +24,9 @@ export const floorTextureFiles: Readonly<Record<string, string>> = {
   'slate': 'floor-slate.webp',
   'vinyl': 'floor-vinyl.webp',
 };
+
+/** Normal and packed AO/roughness maps bundled beside a colour file; see docs/texture-provenance.json.
+ * The kind leads the name, so a pattern on a colour file's stem never matches its maps. */
+export function surfaceMapFiles(colourFile: string): { normal: string; arm: string } {
+  return { normal: `normal-${colourFile}`, arm: `arm-${colourFile}` };
+}
