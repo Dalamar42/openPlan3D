@@ -1,0 +1,652 @@
+{
+  "version": 1,
+  "verifiedOn": "2026-12-13",
+  "method": "Derived by tooling/texture-maps.py from members of the official ambientCG 1K-JPG archives, whose SHA-256 is recorded at download. Scaled to a 512px long edge and stored as WebP at quality 85. Normal maps are the NormalGL member. ARM maps pack AmbientOcclusion into red (white when the archive has none) and Roughness into green.",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://docs.ambientcg.com/license/",
+  "assets": {
+    "Bricks059": {
+      "sourceUrl": "https://ambientcg.com/view?id=Bricks059",
+      "downloadUrl": "https://ambientcg.com/get?file=Bricks059_1K-JPG.zip",
+      "archiveSha256": "847dd2e4932563bbb67fdc2bad3cc08db72d74b3e81d242f31b663d8a3ea744b"
+    },
+    "Bricks097": {
+      "sourceUrl": "https://ambientcg.com/view?id=Bricks097",
+      "downloadUrl": "https://ambientcg.com/get?file=Bricks097_1K-JPG.zip",
+      "archiveSha256": "97b5df360161e48bcfed609aef361e8115b680ddc0aea4ad9321d4b00e222ad0"
+    },
+    "Carpet007": {
+      "sourceUrl": "https://ambientcg.com/view?id=Carpet007",
+      "downloadUrl": "https://ambientcg.com/get?file=Carpet007_1K-JPG.zip",
+      "archiveSha256": "c71c57e4830dcf93606269f58fe2265f9befd1c928fc913a30278a212c87af39"
+    },
+    "Carpet008": {
+      "sourceUrl": "https://ambientcg.com/view?id=Carpet008",
+      "downloadUrl": "https://ambientcg.com/get?file=Carpet008_1K-JPG.zip",
+      "archiveSha256": "8516bc8f50ddc9ab8a9436df0332586cf16a93a9b8deabd01cd65b1fd326076c"
+    },
+    "Concrete034": {
+      "sourceUrl": "https://ambientcg.com/view?id=Concrete034",
+      "downloadUrl": "https://ambientcg.com/get?file=Concrete034_1K-JPG.zip",
+      "archiveSha256": "5839d284d94ffb8d2a56df742ec522b13dd311c52dbd42b8fd33f0409ceedb81"
+    },
+    "Concrete048": {
+      "sourceUrl": "https://ambientcg.com/view?id=Concrete048",
+      "downloadUrl": "https://ambientcg.com/get?file=Concrete048_1K-JPG.zip",
+      "archiveSha256": "af13b985a7a72c89f2a8e0c8ef5651a8f13126bf792b5ca5f6a0861712156df6"
+    },
+    "Marble006": {
+      "sourceUrl": "https://ambientcg.com/view?id=Marble006",
+      "downloadUrl": "https://ambientcg.com/get?file=Marble006_1K-JPG.zip",
+      "archiveSha256": "21328b7123f40fd49842d8f8934048033445ac248ec60fe75ccb5eae3b3ea774"
+    },
+    "Marble012": {
+      "sourceUrl": "https://ambientcg.com/view?id=Marble012",
+      "downloadUrl": "https://ambientcg.com/get?file=Marble012_1K-JPG.zip",
+      "archiveSha256": "b04384c6d49ce73baeb70db7ea4abfe9948fc9b74b9fd92c3766970662bf2c43"
+    },
+    "Rock030": {
+      "sourceUrl": "https://ambientcg.com/view?id=Rock030",
+      "downloadUrl": "https://ambientcg.com/get?file=Rock030_1K-JPG.zip",
+      "archiveSha256": "2fd0bc2d214e2487c19062ed0798a85dd135b41cfc12bbaed42d5acae238f989"
+    },
+    "Rock051": {
+      "sourceUrl": "https://ambientcg.com/view?id=Rock051",
+      "downloadUrl": "https://ambientcg.com/get?file=Rock051_1K-JPG.zip",
+      "archiveSha256": "036c5c18beb3c63cca9411c898d3a42a6a0dd923b5672ee35b021cd81b888aa9"
+    },
+    "Tiles074": {
+      "sourceUrl": "https://ambientcg.com/view?id=Tiles074",
+      "downloadUrl": "https://ambientcg.com/get?file=Tiles074_1K-JPG.zip",
+      "archiveSha256": "28a40cb36d3c265f17c798c52aa3ea7cdcb8c949b80c49692b0a855e9637c677"
+    },
+    "Tiles093": {
+      "sourceUrl": "https://ambientcg.com/view?id=Tiles093",
+      "downloadUrl": "https://ambientcg.com/get?file=Tiles093_1K-JPG.zip",
+      "archiveSha256": "b3e67d4c5454610f1aa7108fcdae2100ff0281494abae018730a7245103f56f4"
+    },
+    "Tiles099": {
+      "sourceUrl": "https://ambientcg.com/view?id=Tiles099",
+      "downloadUrl": "https://ambientcg.com/get?file=Tiles099_1K-JPG.zip",
+      "archiveSha256": "a0612c44dafc4b72f504a7f4ed835c318855efd2e249d7dd5e24236ba0279a71"
+    },
+    "Tiles101": {
+      "sourceUrl": "https://ambientcg.com/view?id=Tiles101",
+      "downloadUrl": "https://ambientcg.com/get?file=Tiles101_1K-JPG.zip",
+      "archiveSha256": "8f877d511a00b905ae239ada8454d84de097704e8716acd7802150522127a1bf"
+    },
+    "WoodFloor012": {
+      "sourceUrl": "https://ambientcg.com/view?id=WoodFloor012",
+      "downloadUrl": "https://ambientcg.com/get?file=WoodFloor012_1K-JPG.zip",
+      "archiveSha256": "f9104c06ba48ea4fe6bd2a03f5bd8809374ef28c2c1c6612a326d3f95f06a0c8"
+    },
+    "WoodFloor024": {
+      "sourceUrl": "https://ambientcg.com/view?id=WoodFloor024",
+      "downloadUrl": "https://ambientcg.com/get?file=WoodFloor024_1K-JPG.zip",
+      "archiveSha256": "975235538e5ea1baee47165af55ebf97825b152c789cafd378a3697aa25d6991"
+    },
+    "WoodFloor040": {
+      "sourceUrl": "https://ambientcg.com/view?id=WoodFloor040",
+      "downloadUrl": "https://ambientcg.com/get?file=WoodFloor040_1K-JPG.zip",
+      "archiveSha256": "c83a01f1733f2a1f6e95ad6703689eb12fe259e77245d4c0a5652728d07c87cb"
+    },
+    "WoodFloor043": {
+      "sourceUrl": "https://ambientcg.com/view?id=WoodFloor043",
+      "downloadUrl": "https://ambientcg.com/get?file=WoodFloor043_1K-JPG.zip",
+      "archiveSha256": "0bd1309b36c9a0add6fd9b4108f8cba73ba475afb6fb824c42bb05080c01403b"
+    },
+    "WoodFloor048": {
+      "sourceUrl": "https://ambientcg.com/view?id=WoodFloor048",
+      "downloadUrl": "https://ambientcg.com/get?file=WoodFloor048_1K-JPG.zip",
+      "archiveSha256": "8d3a367b331c294531d329d50d30f333844a46d62a06b98261f79c6b28e770c8"
+    },
+    "WoodSiding009": {
+      "sourceUrl": "https://ambientcg.com/view?id=WoodSiding009",
+      "downloadUrl": "https://ambientcg.com/get?file=WoodSiding009_1K-JPG.zip",
+      "archiveSha256": "58512fc4df9b7ff0d9adb49bb562e8e7f65b510de6231afadf124505b6274de4"
+    }
+  },
+  "maps": {
+    "arm-brick.webp": {
+      "asset": "Bricks097",
+      "colorTexture": "brick.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Bricks097_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "80e610cfe7149e3759b3c49c93566cbcd07da89fb5de332a4d64b0a1d29acd28"
+        },
+        {
+          "name": "Bricks097_1K-JPG_Roughness.jpg",
+          "sha256": "a629784339b79cff67079a34f313ec5de18b8b6eb478455ac9b8df09c615b37d"
+        }
+      ],
+      "sha256": "d24fe168f3fe06a5bdcf7ad4d651609f8aff2386f2f6c786f9042812327ce057"
+    },
+    "arm-concrete.webp": {
+      "asset": "Concrete048",
+      "colorTexture": "concrete.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Concrete048_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "4d1f849c3a7881e6b634616918f6a4c0c2defe67529d05c5809084e36a9fbbe7"
+        },
+        {
+          "name": "Concrete048_1K-JPG_Roughness.jpg",
+          "sha256": "cf9b741e1ffc25b89a7d7a8971656463009c25b30c3fd300b3296c60daef729f"
+        }
+      ],
+      "sha256": "5772eaf309ff38a20d6ab902f500ab97e7ed7b48db4a0ca3f6d8977287844ea3"
+    },
+    "arm-exposed-brick.webp": {
+      "asset": "Bricks059",
+      "colorTexture": "exposed-brick.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Bricks059_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "b8a00c62826294065d48e6dd0299ac9466caf4874b394e730594c4d70330a442"
+        },
+        {
+          "name": "Bricks059_1K-JPG_Roughness.jpg",
+          "sha256": "58b905709e5d42451ab5aede42b386ceb442a21f979bb308eff77336db712b84"
+        }
+      ],
+      "sha256": "8e3667da7bdeb98ee9619746a3f5733c991795c2daad086dc06b3d2e18b378de"
+    },
+    "arm-floor-bamboo.webp": {
+      "asset": "WoodFloor012",
+      "colorTexture": "floor-bamboo.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "WoodFloor012_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "5170730284d0802f0f1f139c11cb885f0fbd422a42459211d85c627b137253a3"
+        },
+        {
+          "name": "WoodFloor012_1K-JPG_Roughness.jpg",
+          "sha256": "22bf42c7fd4cd7106951f8261e7661e5c22f3aa1b51649869f13667865d9d8f0"
+        }
+      ],
+      "sha256": "999dbc9294a8711df30ec80266be6fcc8d2e482ceb2ad1e001d53cab85d77134"
+    },
+    "arm-floor-carpet-beige.webp": {
+      "asset": "Carpet008",
+      "colorTexture": "floor-carpet-beige.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Carpet008_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "05df8de4989e3c6d53e4e743a62a36551401716657275cc72ffcb6cde7cc3e6d"
+        },
+        {
+          "name": "Carpet008_1K-JPG_Roughness.jpg",
+          "sha256": "bbd9bb753566c38a4346be93dbe734f256f3b32e8a9855971684ff8669964719"
+        }
+      ],
+      "sha256": "ae68c35d25198dd5b9f87ae78305e5cb74d0ce20167661be199fc97525a000b5"
+    },
+    "arm-floor-carpet-gray.webp": {
+      "asset": "Carpet007",
+      "colorTexture": "floor-carpet-gray.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Carpet007_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "50371caff71810c7a8985a03ff08f964e865fad446875e374ceec26984f292d4"
+        },
+        {
+          "name": "Carpet007_1K-JPG_Roughness.jpg",
+          "sha256": "b14486dc9d2aca38ce30b437eb6a1af0bc8f130b1f87bb05fa186a066ba17314"
+        }
+      ],
+      "sha256": "79bf13254aea484e0a37fd13b933dfbf5a59dd437ada3eda2c740b515451bd0e"
+    },
+    "arm-floor-concrete.webp": {
+      "asset": "Concrete034",
+      "colorTexture": "floor-concrete.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Concrete034_1K-JPG_Roughness.jpg",
+          "sha256": "a4a9e39857a19afd23a778e5abf44fcdf6bd7f93918f1cf6878b41933e553511"
+        }
+      ],
+      "sha256": "7a1dca552bfeca8e3cc2327d2d0ca6d2c7dee6c23fc1f49cff538acf071de1de"
+    },
+    "arm-floor-laminate.webp": {
+      "asset": "WoodFloor048",
+      "colorTexture": "floor-laminate.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "WoodFloor048_1K-JPG_Roughness.jpg",
+          "sha256": "a79ef6b3a37a14e4b87b822288bc08b3313098996cabc7df122eeeb5ed2f2ef0"
+        }
+      ],
+      "sha256": "4f4194f0ce7055af7cf97370d575e35902cc5a927280245909fd9154aa450769"
+    },
+    "arm-floor-light-oak.webp": {
+      "asset": "WoodFloor040",
+      "colorTexture": "floor-light-oak.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "WoodFloor040_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "9ddff33f0a7cd2a247a5229aee8f2596ac441a91a9a7986f117674c62708e67a"
+        },
+        {
+          "name": "WoodFloor040_1K-JPG_Roughness.jpg",
+          "sha256": "2a396afced041d372218eaa881ba3157b9105f035826b22cf63cf2b65d82c081"
+        }
+      ],
+      "sha256": "a776fa94aa805ad4f056cbd6ec80bc583252d001a49c693645f5ed34ebefc381"
+    },
+    "arm-floor-marble-dark.webp": {
+      "asset": "Marble006",
+      "colorTexture": "floor-marble-dark.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Marble006_1K-JPG_Roughness.jpg",
+          "sha256": "2b29e5ed7e8f711efedaf42a0443615f947648eebb95fc2a37f0fde092debc27"
+        }
+      ],
+      "sha256": "38a86e8433421e50bded32448a99405c7ececdaabf1b83045cecac363a982bf5"
+    },
+    "arm-floor-marble-white.webp": {
+      "asset": "Marble012",
+      "colorTexture": "floor-marble-white.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Marble012_1K-JPG_Roughness.jpg",
+          "sha256": "f7afd636d6cca0b470549959c514976186df58ac1013016b6c3919910a6d3a04"
+        }
+      ],
+      "sha256": "bc21ef33b0497c7bd1153e13df1bdb607dffc0a8cf4f86f46d30bea97296f0ab"
+    },
+    "arm-floor-porcelain.webp": {
+      "asset": "Tiles099",
+      "colorTexture": "floor-porcelain.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Tiles099_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "793e10e41f1016bc7b0f863e8046542af72b271acecd35f04a62a9431999b6f0"
+        },
+        {
+          "name": "Tiles099_1K-JPG_Roughness.jpg",
+          "sha256": "4a192a7561ccdc8201862debe32a7c977cc91107b8e17ecd74fe59c749ba02fd"
+        }
+      ],
+      "sha256": "f1208baf51fb15ec62dac510e3b455610d2b76f76d3fe2bafdaf81fd115a1ec8"
+    },
+    "arm-floor-slate.webp": {
+      "asset": "Rock030",
+      "colorTexture": "floor-slate.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Rock030_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "405ab1943485560bc01cd0c6c10065195adf7ef9c554f9b24914c3311751dde6"
+        },
+        {
+          "name": "Rock030_1K-JPG_Roughness.jpg",
+          "sha256": "f37850f72994458994716d084683d80611528d1685264bde3071569e8ca53489"
+        }
+      ],
+      "sha256": "d3bbfa3a0a8cc8674d4951794731124ecdc684562ebbc77cef1e41b660052bcd"
+    },
+    "arm-floor-tile-gray.webp": {
+      "asset": "Tiles101",
+      "colorTexture": "floor-tile-gray.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Tiles101_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "b1c6495a0839b929748e78c01049cd34ec6463db990f2dd5a6f92667af6978d4"
+        },
+        {
+          "name": "Tiles101_1K-JPG_Roughness.jpg",
+          "sha256": "1cefb773130da29d10cdd51f4e0f034585e6bfa4bec664a83b59b808bce98c91"
+        }
+      ],
+      "sha256": "8c5daca0e009efe36c99181d6d544156ae0bb5261254aa167ec6ae90895a4570"
+    },
+    "arm-floor-tile-white.webp": {
+      "asset": "Tiles074",
+      "colorTexture": "floor-tile-white.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Tiles074_1K-JPG_Roughness.jpg",
+          "sha256": "8995bd151ebd2a5cc767eb2ca848b9c446b9d47510a0685e5fe7e2226e52e22a"
+        }
+      ],
+      "sha256": "7bec2ccc4a66d77863cfddafb8ec62feffde909e9f647fa63e63586ea1c92616"
+    },
+    "arm-floor-vinyl.webp": {
+      "asset": "WoodFloor024",
+      "colorTexture": "floor-vinyl.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "WoodFloor024_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "925946d4982a2844df24a878365ab5dd3070d6b3115ca2b5a52e051fdb007616"
+        },
+        {
+          "name": "WoodFloor024_1K-JPG_Roughness.jpg",
+          "sha256": "b2e58a4410f64ad8af9c537e7701042a1fa4015a75f208730de5a92113ec4d0e"
+        }
+      ],
+      "sha256": "9846d160e16da229d19bed28b63289501070c45d7309297d4e6af1b5073f65f2"
+    },
+    "arm-floor-walnut.webp": {
+      "asset": "WoodFloor043",
+      "colorTexture": "floor-walnut.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "WoodFloor043_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "ae88f7df618aa08872de401edeeaa347ad8de55a10794e783a862397420bd260"
+        },
+        {
+          "name": "WoodFloor043_1K-JPG_Roughness.jpg",
+          "sha256": "01563f4f0d0a095b92abf101be6ed231d7520980185fae429f73e99b94f82be3"
+        }
+      ],
+      "sha256": "917060f1b6210424a64d0b7a19dc1655a9ac5b3be9efc31627776af4f63f18ab"
+    },
+    "arm-stone.webp": {
+      "asset": "Rock051",
+      "colorTexture": "stone.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Rock051_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "0e87e0d98f4189c64ba8713b753fefb090042dc82caaabbdda1e18b677202d58"
+        },
+        {
+          "name": "Rock051_1K-JPG_Roughness.jpg",
+          "sha256": "6b1c6ea866c845836b1eaccf9c6a36111043ecc085c9de648a17854fb7b57d32"
+        }
+      ],
+      "sha256": "c4902428af3f8f8cf24706b27235858d542827f42cdb39be00243f4aabbb5bc5"
+    },
+    "arm-subway-tile.webp": {
+      "asset": "Tiles093",
+      "colorTexture": "subway-tile.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "Tiles093_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "0b99382b8e9a648588047637568b33ed9a0e8b979c3b8dc9400f3cf248deb3e6"
+        },
+        {
+          "name": "Tiles093_1K-JPG_Roughness.jpg",
+          "sha256": "966e9e63f9fbaeb1ab1c238be31907e8954c0590ae4471635a79bdf2535c9a11"
+        }
+      ],
+      "sha256": "31d9b36c7f20937a024edfd2bf56a5602e1d875227c4fbbeb26bacd08fe8b683"
+    },
+    "arm-wood-panel.webp": {
+      "asset": "WoodSiding009",
+      "colorTexture": "wood-panel.webp",
+      "kind": "arm",
+      "archiveMembers": [
+        {
+          "name": "WoodSiding009_1K-JPG_AmbientOcclusion.jpg",
+          "sha256": "1e8a181bad707198385d57f1cc18b1446fb4fa7c7fae6e468fe50c3c5fedbc21"
+        },
+        {
+          "name": "WoodSiding009_1K-JPG_Roughness.jpg",
+          "sha256": "f51f67f32789d564a50ddb8eb8cefc27c21f77c0a5bb78199bb32e55edf715f2"
+        }
+      ],
+      "sha256": "9da2cdd295ad3ece5353913aaa7bbe2cfa3db1fd0b9efb2abfa55bc90640157e"
+    },
+    "normal-brick.webp": {
+      "asset": "Bricks097",
+      "colorTexture": "brick.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Bricks097_1K-JPG_NormalGL.jpg",
+          "sha256": "3c13ff7b8018983e0d1529fa330b2d4494f92da299b72db19dbc76282f3f23e7"
+        }
+      ],
+      "sha256": "08e883943476b74134354e29b3291f95ba3305fc4df23fceaa7774136b8847e6"
+    },
+    "normal-concrete.webp": {
+      "asset": "Concrete048",
+      "colorTexture": "concrete.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Concrete048_1K-JPG_NormalGL.jpg",
+          "sha256": "16d110670d8a1ca4dd85d498bb46afaa6953456878dae7ab6717053600dddcfc"
+        }
+      ],
+      "sha256": "8305a4fb1745ac9e15fd60063a6af78cfcbbaabd4892b17660a7c81b551bac32"
+    },
+    "normal-exposed-brick.webp": {
+      "asset": "Bricks059",
+      "colorTexture": "exposed-brick.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Bricks059_1K-JPG_NormalGL.jpg",
+          "sha256": "0f313dae999ac33be4322b8e80a6877d455b4793bea3e9a83732a071bd92c436"
+        }
+      ],
+      "sha256": "3ad5f58b39f4d21be5f41d633b0475d1f831a2fae83e67fd25c766d0e586f9d5"
+    },
+    "normal-floor-bamboo.webp": {
+      "asset": "WoodFloor012",
+      "colorTexture": "floor-bamboo.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "WoodFloor012_1K-JPG_NormalGL.jpg",
+          "sha256": "a987849c9ca3aa61897b21a28b70accbab75b4ff91fab06e651d46e15e9514db"
+        }
+      ],
+      "sha256": "3a7fbfc74e5112873de7e1d3c5c7fdb98d4af72bbc07f5012c3bc2382537f8da"
+    },
+    "normal-floor-carpet-beige.webp": {
+      "asset": "Carpet008",
+      "colorTexture": "floor-carpet-beige.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Carpet008_1K-JPG_NormalGL.jpg",
+          "sha256": "8b289ac32a66e5674275544bde5e4d466d0b4ca5cc97db1470f09cff34932c03"
+        }
+      ],
+      "sha256": "e2e3d88536f6620aec190f4efcb7f070619cb016e1f3287064df175480b6c9f2"
+    },
+    "normal-floor-carpet-gray.webp": {
+      "asset": "Carpet007",
+      "colorTexture": "floor-carpet-gray.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Carpet007_1K-JPG_NormalGL.jpg",
+          "sha256": "e6df422b7c4ad884581ad4c17054d43d9dced327d9bff54a05fbc69eb74e197f"
+        }
+      ],
+      "sha256": "8ea0b9bfddc0bee69bfdb6ac5efc54f13d950a5f1bdbb99aed9853b4ffa00b96"
+    },
+    "normal-floor-concrete.webp": {
+      "asset": "Concrete034",
+      "colorTexture": "floor-concrete.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Concrete034_1K-JPG_NormalGL.jpg",
+          "sha256": "e509eb9dfa978e780fbebfd2acacc2ce158b5b7ced722ddc0759039dd51e18ca"
+        }
+      ],
+      "sha256": "0fbf943cdd6f3985d73da11885ed99e18696e0837cdc05cec45e12c47b32a62b"
+    },
+    "normal-floor-laminate.webp": {
+      "asset": "WoodFloor048",
+      "colorTexture": "floor-laminate.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "WoodFloor048_1K-JPG_NormalGL.jpg",
+          "sha256": "5ceb9d1d2a8dd7bf9b9744a96f2abd2f2967583d8148af3a687fae5d6c4b48e1"
+        }
+      ],
+      "sha256": "0a0f2d31d46ab90260b1c851ad54ef3e1105c5af5f24004be6c7de2910208620"
+    },
+    "normal-floor-light-oak.webp": {
+      "asset": "WoodFloor040",
+      "colorTexture": "floor-light-oak.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "WoodFloor040_1K-JPG_NormalGL.jpg",
+          "sha256": "90d3b4ef0328f6cabf16b40eacc4fa7a03764f14a4b474da057d0ce23e6722c2"
+        }
+      ],
+      "sha256": "36b0aaf798ff29d39d2af048b5f85104a893dd868e3364bbbe8d7f39432f14d0"
+    },
+    "normal-floor-marble-dark.webp": {
+      "asset": "Marble006",
+      "colorTexture": "floor-marble-dark.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Marble006_1K-JPG_NormalGL.jpg",
+          "sha256": "1a0f766d4a4bd1480790d9a1776a5736ecebef288bbcc945587f5120baf4eac2"
+        }
+      ],
+      "sha256": "0a0f2d31d46ab90260b1c851ad54ef3e1105c5af5f24004be6c7de2910208620"
+    },
+    "normal-floor-marble-white.webp": {
+      "asset": "Marble012",
+      "colorTexture": "floor-marble-white.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Marble012_1K-JPG_NormalGL.jpg",
+          "sha256": "2e9a56525ffbb7e80854b19985a5c921f91192698ea337f4834192479ba0063b"
+        }
+      ],
+      "sha256": "0a0f2d31d46ab90260b1c851ad54ef3e1105c5af5f24004be6c7de2910208620"
+    },
+    "normal-floor-porcelain.webp": {
+      "asset": "Tiles099",
+      "colorTexture": "floor-porcelain.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Tiles099_1K-JPG_NormalGL.jpg",
+          "sha256": "c040586abb2271d7106aa516ab213a6632c101f651b083d2fb3a158a906a2cce"
+        }
+      ],
+      "sha256": "fe8909e7ac7ff6d184ae40aec159be4ec6823640516c858542cb783ec30a46ff"
+    },
+    "normal-floor-slate.webp": {
+      "asset": "Rock030",
+      "colorTexture": "floor-slate.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Rock030_1K-JPG_NormalGL.jpg",
+          "sha256": "8fd1d22eb6c7b6e4a374196c0de791f724538b8b86eb9c7a946fec1f5834cb94"
+        }
+      ],
+      "sha256": "e9eebb1730517e20a6055bd1c2619534064b93a599fad6c57dc96b457ecf8343"
+    },
+    "normal-floor-tile-gray.webp": {
+      "asset": "Tiles101",
+      "colorTexture": "floor-tile-gray.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Tiles101_1K-JPG_NormalGL.jpg",
+          "sha256": "c939f49fb801d49824d4716c891fe9662e363d62aa62e1b831ce89eb04391e9a"
+        }
+      ],
+      "sha256": "3d0567df5e87bf9efe1310055056d8affa4ad5d861fec9cea96cac30a8e585c0"
+    },
+    "normal-floor-tile-white.webp": {
+      "asset": "Tiles074",
+      "colorTexture": "floor-tile-white.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Tiles074_1K-JPG_NormalGL.jpg",
+          "sha256": "4d0de18fa8802fefc8d7335c5af264d6b932bf34f2be96d38e99f9573b018399"
+        }
+      ],
+      "sha256": "0985ed54f7fa197e4c1a0ebbdf0c1be802603d901e9634b34ea1ebaa8e83f04d"
+    },
+    "normal-floor-vinyl.webp": {
+      "asset": "WoodFloor024",
+      "colorTexture": "floor-vinyl.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "WoodFloor024_1K-JPG_NormalGL.jpg",
+          "sha256": "650c3a02c0ea33de6bd0bf8325780832339ed2171a4dae5c1654679ce8d83deb"
+        }
+      ],
+      "sha256": "70ab70750f9c75a76351fbd34eb1ffc99764d1b3240aafe8edc0159ee2c683ed"
+    },
+    "normal-floor-walnut.webp": {
+      "asset": "WoodFloor043",
+      "colorTexture": "floor-walnut.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "WoodFloor043_1K-JPG_NormalGL.jpg",
+          "sha256": "080491d11ebb4d2c7287c597322d438cc65050d4636a0eb59d4c85dac61418db"
+        }
+      ],
+      "sha256": "d2b43a1de3556af7632c37af88c7d6d6f2c32af2faa7ec17f3a9e62b29f845ea"
+    },
+    "normal-stone.webp": {
+      "asset": "Rock051",
+      "colorTexture": "stone.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Rock051_1K-JPG_NormalGL.jpg",
+          "sha256": "b1b205a519b6fd139a8bcc8e78bbe55ea5c7cf4e5151924b270372b827a653fb"
+        }
+      ],
+      "sha256": "d76b28cb0782cc299b1bcda67d6f3dc8864892991b9d7209acd7ab074fbebad6"
+    },
+    "normal-subway-tile.webp": {
+      "asset": "Tiles093",
+      "colorTexture": "subway-tile.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "Tiles093_1K-JPG_NormalGL.jpg",
+          "sha256": "77d812345193f4a1be19ff83bb89d256a7c1314c96350976afe5311a73f9434c"
+        }
+      ],
+      "sha256": "20bd3058ff63032cdd464e232ebb6423a02941a9e0dd12ce4924ea1c9f71c706"
+    },
+    "normal-wood-panel.webp": {
+      "asset": "WoodSiding009",
+      "colorTexture": "wood-panel.webp",
+      "kind": "normal",
+      "archiveMembers": [
+        {
+          "name": "WoodSiding009_1K-JPG_NormalGL.jpg",
+          "sha256": "8c575efe3322da3d3d513799c02a1f22925c8f163cfebb0d569fecaf0f293ea0"
+        }
+      ],
+      "sha256": "ca2a5442baea95f3f48afe217c46f89f2b1bbb7c912c0f01dfb7e86351fa5cbd"
+    }
+  }
+}

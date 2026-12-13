@@ -9,6 +9,226 @@
   "provenanceNote": "Matched models have exact official archive byte evidence; embedded generator metadata alone is not attribution.",
   "textures": [
     {
+      "path": "static/textures/arm-brick.webp",
+      "bytes": 29646,
+      "sha256": "d24fe168f3fe06a5bdcf7ad4d651609f8aff2386f2f6c786f9042812327ce057",
+      "materialIds": [
+        "red-brick"
+      ],
+      "sourceAssetId": "Bricks097",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-concrete.webp",
+      "bytes": 20912,
+      "sha256": "5772eaf309ff38a20d6ab902f500ab97e7ed7b48db4a0ca3f6d8977287844ea3",
+      "materialIds": [
+        "concrete-block"
+      ],
+      "sourceAssetId": "Concrete048",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-exposed-brick.webp",
+      "bytes": 50784,
+      "sha256": "8e3667da7bdeb98ee9619746a3f5733c991795c2daad086dc06b3d2e18b378de",
+      "materialIds": [
+        "exposed-brick"
+      ],
+      "sourceAssetId": "Bricks059",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-bamboo.webp",
+      "bytes": 12972,
+      "sha256": "999dbc9294a8711df30ec80266be6fcc8d2e482ceb2ad1e001d53cab85d77134",
+      "materialIds": [
+        "bamboo"
+      ],
+      "sourceAssetId": "WoodFloor012",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-carpet-beige.webp",
+      "bytes": 94480,
+      "sha256": "ae68c35d25198dd5b9f87ae78305e5cb74d0ce20167661be199fc97525a000b5",
+      "materialIds": [
+        "carpet-beige"
+      ],
+      "sourceAssetId": "Carpet008",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-carpet-gray.webp",
+      "bytes": 85970,
+      "sha256": "79bf13254aea484e0a37fd13b933dfbf5a59dd437ada3eda2c740b515451bd0e",
+      "materialIds": [
+        "carpet-gray"
+      ],
+      "sourceAssetId": "Carpet007",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-concrete.webp",
+      "bytes": 7494,
+      "sha256": "7a1dca552bfeca8e3cc2327d2d0ca6d2c7dee6c23fc1f49cff538acf071de1de",
+      "materialIds": [
+        "concrete"
+      ],
+      "sourceAssetId": "Concrete034",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-laminate.webp",
+      "bytes": 5042,
+      "sha256": "4f4194f0ce7055af7cf97370d575e35902cc5a927280245909fd9154aa450769",
+      "materialIds": [
+        "laminate"
+      ],
+      "sourceAssetId": "WoodFloor048",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-light-oak.webp",
+      "bytes": 4374,
+      "sha256": "a776fa94aa805ad4f056cbd6ec80bc583252d001a49c693645f5ed34ebefc381",
+      "materialIds": [
+        "light-oak"
+      ],
+      "sourceAssetId": "WoodFloor040",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-marble-dark.webp",
+      "bytes": 13214,
+      "sha256": "38a86e8433421e50bded32448a99405c7ececdaabf1b83045cecac363a982bf5",
+      "materialIds": [
+        "marble-dark"
+      ],
+      "sourceAssetId": "Marble006",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-marble-white.webp",
+      "bytes": 15050,
+      "sha256": "bc21ef33b0497c7bd1153e13df1bdb607dffc0a8cf4f86f46d30bea97296f0ab",
+      "materialIds": [
+        "marble-white"
+      ],
+      "sourceAssetId": "Marble012",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-porcelain.webp",
+      "bytes": 44894,
+      "sha256": "f1208baf51fb15ec62dac510e3b455610d2b76f76d3fe2bafdaf81fd115a1ec8",
+      "materialIds": [
+        "porcelain"
+      ],
+      "sourceAssetId": "Tiles099",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-slate.webp",
+      "bytes": 53050,
+      "sha256": "d3bbfa3a0a8cc8674d4951794731124ecdc684562ebbc77cef1e41b660052bcd",
+      "materialIds": [
+        "slate"
+      ],
+      "sourceAssetId": "Rock030",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-tile-gray.webp",
+      "bytes": 29642,
+      "sha256": "8c5daca0e009efe36c99181d6d544156ae0bb5261254aa167ec6ae90895a4570",
+      "materialIds": [
+        "ceramic-gray"
+      ],
+      "sourceAssetId": "Tiles101",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-tile-white.webp",
+      "bytes": 10480,
+      "sha256": "7bec2ccc4a66d77863cfddafb8ec62feffde909e9f647fa63e63586ea1c92616",
+      "materialIds": [
+        "ceramic-white"
+      ],
+      "sourceAssetId": "Tiles074",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-vinyl.webp",
+      "bytes": 17328,
+      "sha256": "9846d160e16da229d19bed28b63289501070c45d7309297d4e6af1b5073f65f2",
+      "materialIds": [
+        "vinyl"
+      ],
+      "sourceAssetId": "WoodFloor024",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-floor-walnut.webp",
+      "bytes": 6760,
+      "sha256": "917060f1b6210424a64d0b7a19dc1655a9ac5b3be9efc31627776af4f63f18ab",
+      "materialIds": [
+        "walnut"
+      ],
+      "sourceAssetId": "WoodFloor043",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-stone.webp",
+      "bytes": 34402,
+      "sha256": "c4902428af3f8f8cf24706b27235858d542827f42cdb39be00243f4aabbb5bc5",
+      "materialIds": [
+        "stone"
+      ],
+      "sourceAssetId": "Rock051",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-subway-tile.webp",
+      "bytes": 45560,
+      "sha256": "31d9b36c7f20937a024edfd2bf56a5602e1d875227c4fbbeb26bacd08fe8b683",
+      "materialIds": [
+        "subway-tile"
+      ],
+      "sourceAssetId": "Tiles093",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/arm-wood-panel.webp",
+      "bytes": 5856,
+      "sha256": "9da2cdd295ad3ece5353913aaa7bbe2cfa3db1fd0b9efb2abfa55bc90640157e",
+      "materialIds": [
+        "wood-panel"
+      ],
+      "sourceAssetId": "WoodSiding009",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
       "path": "static/textures/brick.webp",
       "bytes": 116184,
       "sha256": "180239e3db92a22848076a8a038c49aa85c2a9e83da5a4c8540a6f622a965c27",
@@ -194,6 +414,226 @@
       "sourceAssetId": "WoodFloor043",
       "creditsPath": "static/textures/CREDITS.md",
       "provenanceStatus": "documented-locally-not-source-byte-verified"
+    },
+    {
+      "path": "static/textures/normal-brick.webp",
+      "bytes": 27734,
+      "sha256": "08e883943476b74134354e29b3291f95ba3305fc4df23fceaa7774136b8847e6",
+      "materialIds": [
+        "red-brick"
+      ],
+      "sourceAssetId": "Bricks097",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-concrete.webp",
+      "bytes": 12122,
+      "sha256": "8305a4fb1745ac9e15fd60063a6af78cfcbbaabd4892b17660a7c81b551bac32",
+      "materialIds": [
+        "concrete-block"
+      ],
+      "sourceAssetId": "Concrete048",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-exposed-brick.webp",
+      "bytes": 54312,
+      "sha256": "3ad5f58b39f4d21be5f41d633b0475d1f831a2fae83e67fd25c766d0e586f9d5",
+      "materialIds": [
+        "exposed-brick"
+      ],
+      "sourceAssetId": "Bricks059",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-bamboo.webp",
+      "bytes": 15886,
+      "sha256": "3a7fbfc74e5112873de7e1d3c5c7fdb98d4af72bbc07f5012c3bc2382537f8da",
+      "materialIds": [
+        "bamboo"
+      ],
+      "sourceAssetId": "WoodFloor012",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-carpet-beige.webp",
+      "bytes": 109542,
+      "sha256": "e2e3d88536f6620aec190f4efcb7f070619cb016e1f3287064df175480b6c9f2",
+      "materialIds": [
+        "carpet-beige"
+      ],
+      "sourceAssetId": "Carpet008",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-carpet-gray.webp",
+      "bytes": 75888,
+      "sha256": "8ea0b9bfddc0bee69bfdb6ac5efc54f13d950a5f1bdbb99aed9853b4ffa00b96",
+      "materialIds": [
+        "carpet-gray"
+      ],
+      "sourceAssetId": "Carpet007",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-concrete.webp",
+      "bytes": 16632,
+      "sha256": "0fbf943cdd6f3985d73da11885ed99e18696e0837cdc05cec45e12c47b32a62b",
+      "materialIds": [
+        "concrete"
+      ],
+      "sourceAssetId": "Concrete034",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-laminate.webp",
+      "bytes": 546,
+      "sha256": "0a0f2d31d46ab90260b1c851ad54ef3e1105c5af5f24004be6c7de2910208620",
+      "materialIds": [
+        "laminate"
+      ],
+      "sourceAssetId": "WoodFloor048",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-light-oak.webp",
+      "bytes": 3726,
+      "sha256": "36b0aaf798ff29d39d2af048b5f85104a893dd868e3364bbbe8d7f39432f14d0",
+      "materialIds": [
+        "light-oak"
+      ],
+      "sourceAssetId": "WoodFloor040",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-marble-dark.webp",
+      "bytes": 546,
+      "sha256": "0a0f2d31d46ab90260b1c851ad54ef3e1105c5af5f24004be6c7de2910208620",
+      "materialIds": [
+        "marble-dark"
+      ],
+      "sourceAssetId": "Marble006",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-marble-white.webp",
+      "bytes": 546,
+      "sha256": "0a0f2d31d46ab90260b1c851ad54ef3e1105c5af5f24004be6c7de2910208620",
+      "materialIds": [
+        "marble-white"
+      ],
+      "sourceAssetId": "Marble012",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-porcelain.webp",
+      "bytes": 10842,
+      "sha256": "fe8909e7ac7ff6d184ae40aec159be4ec6823640516c858542cb783ec30a46ff",
+      "materialIds": [
+        "porcelain"
+      ],
+      "sourceAssetId": "Tiles099",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-slate.webp",
+      "bytes": 127516,
+      "sha256": "e9eebb1730517e20a6055bd1c2619534064b93a599fad6c57dc96b457ecf8343",
+      "materialIds": [
+        "slate"
+      ],
+      "sourceAssetId": "Rock030",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-tile-gray.webp",
+      "bytes": 10582,
+      "sha256": "3d0567df5e87bf9efe1310055056d8affa4ad5d861fec9cea96cac30a8e585c0",
+      "materialIds": [
+        "ceramic-gray"
+      ],
+      "sourceAssetId": "Tiles101",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-tile-white.webp",
+      "bytes": 828,
+      "sha256": "0985ed54f7fa197e4c1a0ebbdf0c1be802603d901e9634b34ea1ebaa8e83f04d",
+      "materialIds": [
+        "ceramic-white"
+      ],
+      "sourceAssetId": "Tiles074",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-vinyl.webp",
+      "bytes": 1958,
+      "sha256": "70ab70750f9c75a76351fbd34eb1ffc99764d1b3240aafe8edc0159ee2c683ed",
+      "materialIds": [
+        "vinyl"
+      ],
+      "sourceAssetId": "WoodFloor024",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-floor-walnut.webp",
+      "bytes": 1666,
+      "sha256": "d2b43a1de3556af7632c37af88c7d6d6f2c32af2faa7ec17f3a9e62b29f845ea",
+      "materialIds": [
+        "walnut"
+      ],
+      "sourceAssetId": "WoodFloor043",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-stone.webp",
+      "bytes": 80626,
+      "sha256": "d76b28cb0782cc299b1bcda67d6f3dc8864892991b9d7209acd7ab074fbebad6",
+      "materialIds": [
+        "stone"
+      ],
+      "sourceAssetId": "Rock051",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-subway-tile.webp",
+      "bytes": 71480,
+      "sha256": "20bd3058ff63032cdd464e232ebb6423a02941a9e0dd12ce4924ea1c9f71c706",
+      "materialIds": [
+        "subway-tile"
+      ],
+      "sourceAssetId": "Tiles093",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
+    },
+    {
+      "path": "static/textures/normal-wood-panel.webp",
+      "bytes": 8320,
+      "sha256": "ca2a5442baea95f3f48afe217c46f89f2b1bbb7c912c0f01dfb7e86351fa5cbd",
+      "materialIds": [
+        "wood-panel"
+      ],
+      "sourceAssetId": "WoodSiding009",
+      "creditsPath": "docs/texture-provenance.json",
+      "provenanceStatus": "derived-from-recorded-archive-members"
     },
     {
       "path": "static/textures/stone.webp",

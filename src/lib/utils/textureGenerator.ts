@@ -1,4 +1,4 @@
-import { wallTextureFiles, floorTextureFiles } from './textureFiles';
+import { wallTextureFiles, floorTextureFiles, surfaceMapFiles } from './textureFiles';
 import { catalogAssetUrl } from '$lib/utils/catalogAssetUrl';
 /**
  * High-quality texture generator for walls and floors.
@@ -12,21 +12,34 @@ const loadingSet = new Set<string>();
 const retryAfter = new Map<string, number>();
 const TEXTURE_RETRY_DELAY_MS = 30_000;
 
-/** Photo texture paths (served from /textures/) */
-const PHOTO_TEXTURES: Record<string, string> = Object.fromEntries(
-  Object.entries(wallTextureFiles).map(([id, file]) => [id, catalogAssetUrl(`/textures/${file}`)])
-);
+/** Request an image unless it is already loading or cooling down after a failure. */
+function requestImage(key: string, url: string, onLoad: (img: HTMLImageElement) => void) {
+  if (loadingSet.has(key) || Date.now() < (retryAfter.get(key) ?? 0)) return;
+  loadingSet.add(key);
+  const img = new Image();
+  img.onload = () => {
+    loadingSet.delete(key);
+    retryAfter.delete(key);
+    onLoad(img);
+  };
+  img.onerror = () => {
+    loadingSet.delete(key);
+    retryAfter.set(key, Date.now() + TEXTURE_RETRY_DELAY_MS);
+  };
+  img.src = url;
+}
 
-/** Load a photo texture into cache and re-render when ready */
-function loadPhotoTexture(id: string, onLoad?: () => void): HTMLCanvasElement | null {
-  const cacheKey = `photo-${id}`;
+/** A bundled photo texture: its image-cache key and its file under static/textures. */
+interface PhotoRef { key: string; file: string | undefined }
+
+/** The photo as a canvas, or null while it loads; the load wakes the canvases. */
+function photoCanvas({ key, file }: PhotoRef): HTMLCanvasElement | null {
+  if (!file) return null;
+  const cacheKey = `photo-${key}`;
   if (cache.has(cacheKey)) return cache.get(cacheKey)!;
 
-  const url = PHOTO_TEXTURES[id];
-  if (!url) return null;
-
-  if (imageCache.has(id)) {
-    const img = imageCache.get(id)!;
+  const img = imageCache.get(key);
+  if (img) {
     const c = document.createElement('canvas');
     c.width = img.naturalWidth; c.height = img.naturalHeight;
     const cx = c.getContext('2d')!;
@@ -35,25 +48,12 @@ function loadPhotoTexture(id: string, onLoad?: () => void): HTMLCanvasElement | 
     return c;
   }
 
-  // Start loading if not already
-  if (!loadingSet.has(id) && Date.now() >= (retryAfter.get(id) ?? 0)) {
-    loadingSet.add(id);
-    const img = new Image();
-    img.onload = () => {
-      loadingSet.delete(id);
-      retryAfter.delete(id);
-      imageCache.set(id, img);
-      cache.delete(cacheKey); // clear so next call rebuilds
-      cache.delete(id); // clear procedural fallback too
-      if (onLoad) onLoad();
-    };
-    img.onerror = () => {
-      loadingSet.delete(id);
-      retryAfter.set(id, Date.now() + TEXTURE_RETRY_DELAY_MS);
-    };
-    img.src = url;
-  }
-
+  requestImage(key, catalogAssetUrl(`/textures/${file}`), loaded => {
+    imageCache.set(key, loaded);
+    cache.delete(cacheKey); // clear so next call rebuilds
+    cache.delete(key); // clear procedural fallback too
+    notifyTextureLoad();
+  });
   return null; // not loaded yet — fallback to procedural
 }
 
@@ -487,11 +487,6 @@ export function generateHardwoodTexture(baseColor: string = '#c4a882'): HTMLCanv
 
 // ── MAIN ACCESSOR ──────────────────────────────────────────────
 
-/** Floor texture photo paths */
-const FLOOR_TEXTURES: Record<string, string> = Object.fromEntries(
-  Object.entries(floorTextureFiles).map(([id, file]) => [id, catalogAssetUrl(`/textures/${file}`)])
-);
-
 // Legacy material ID mapping (matches materials.ts getMaterial())
 const LEGACY_FLOOR_MAP: Record<string, string> = {
   'hardwood': 'light-oak',
@@ -502,44 +497,12 @@ const LEGACY_FLOOR_MAP: Record<string, string> = {
   'dark-wood': 'walnut',
 };
 
-export function getFloorTextureCanvas(materialId: string): HTMLCanvasElement | null {
+const wallPhoto = (textureId: string): PhotoRef => ({ key: textureId, file: wallTextureFiles[textureId] });
+
+function floorPhoto(materialId: string): PhotoRef {
   // Resolve legacy IDs to actual texture keys
-  const resolvedId = LEGACY_FLOOR_MAP[materialId] || materialId;
-  const cacheKey = `photo-floor-${resolvedId}`;
-  if (cache.has(cacheKey)) return cache.get(cacheKey)!;
-
-  const url = FLOOR_TEXTURES[resolvedId];
-  if (!url) return null;
-
-  if (imageCache.has(`floor-${resolvedId}`)) {
-    const img = imageCache.get(`floor-${resolvedId}`)!;
-    const c = document.createElement('canvas');
-    c.width = img.naturalWidth; c.height = img.naturalHeight;
-    const cx = c.getContext('2d')!;
-    cx.drawImage(img, 0, 0);
-    cache.set(cacheKey, c);
-    return c;
-  }
-
-  const loadKey = `floor-${resolvedId}`;
-  if (!loadingSet.has(loadKey) && Date.now() >= (retryAfter.get(loadKey) ?? 0)) {
-    loadingSet.add(loadKey);
-    const img = new Image();
-    img.onload = () => {
-      loadingSet.delete(loadKey);
-      retryAfter.delete(loadKey);
-      imageCache.set(loadKey, img);
-      cache.delete(cacheKey);
-      notifyTextureLoad();
-    };
-    img.onerror = () => {
-      loadingSet.delete(loadKey);
-      retryAfter.set(loadKey, Date.now() + TEXTURE_RETRY_DELAY_MS);
-    };
-    img.src = url;
-  }
-
-  return null;
+  const id = LEGACY_FLOOR_MAP[materialId] || materialId;
+  return { key: `floor-${id}`, file: floorTextureFiles[id] };
 }
 
 /** Callback to invoke when a photo texture finishes loading (triggers re-render) */
@@ -550,12 +513,50 @@ export function setTextureLoadCallback(cb: () => void): () => void {
   return () => { textureLoadCallbacks.delete(cb); };
 }
 
-export function getWallTextureCanvas(textureId: string, color: string): HTMLCanvasElement | null {
-  // Try photo texture first
-  const photo = loadPhotoTexture(textureId, notifyTextureLoad);
-  if (photo) return photo;
+/** Normal and packed AO/roughness images that shade a photo texture (see textureFiles.ts). */
+export interface SurfaceMapImages { normal: HTMLImageElement; arm: HTMLImageElement }
 
-  // Fallback to procedural
+/** A texture canvas for the 3D viewer, with the surface maps that fit it. */
+export interface TextureSurface { canvas: HTMLCanvasElement; maps: SurfaceMapImages | null }
+
+const surfaceMaps = new Map<string, Partial<SurfaceMapImages>>();
+
+/** The photo's surface maps once both have loaded; starts their requests. */
+function photoMaps({ key, file }: PhotoRef & { file: string }): SurfaceMapImages | null {
+  let maps = surfaceMaps.get(file);
+  if (!maps) surfaceMaps.set(file, maps = {});
+  const files = surfaceMapFiles(file);
+  for (const kind of ['normal', 'arm'] as const) {
+    if (maps[kind]) continue;
+    requestImage(`${kind}-${file}`, catalogAssetUrl(`/textures/${files[kind]}`), img => {
+      maps[kind] = img;
+      // Before the photo loads, the canvases show a fallback the maps do not fit;
+      // the photo's own load then wakes them.
+      if (maps.normal && maps.arm && imageCache.has(key)) notifyTextureLoad();
+    });
+  }
+  return maps.normal && maps.arm ? { normal: maps.normal, arm: maps.arm } : null;
+}
+
+/** A loaded photo with its maps, or null while the photo loads. */
+function photoSurface(ref: PhotoRef): TextureSurface | null {
+  if (!ref.file) return null;
+  // Request the maps beside the photo, not after it.
+  const maps = photoMaps({ ...ref, file: ref.file });
+  const canvas = photoCanvas(ref);
+  return canvas && { canvas, maps };
+}
+
+export function getFloorTextureCanvas(materialId: string): HTMLCanvasElement | null {
+  return photoCanvas(floorPhoto(materialId));
+}
+
+/** A floor's photo with its surface maps, or null while the photo loads. */
+export function getFloorSurface(materialId: string): TextureSurface | null {
+  return photoSurface(floorPhoto(materialId));
+}
+
+function proceduralWall(textureId: string, color: string): HTMLCanvasElement | null {
   switch (textureId) {
     case 'red-brick': return generateBrickTexture(color, 'standard');
     case 'exposed-brick': return generateBrickTexture(color, 'exposed');
@@ -565,4 +566,17 @@ export function getWallTextureCanvas(textureId: string, color: string): HTMLCanv
     case 'subway-tile': return generateSubwayTileTexture(color);
     default: return null;
   }
+}
+
+export function getWallTextureCanvas(textureId: string, color: string): HTMLCanvasElement | null {
+  // Try photo texture first, then the procedural fallback
+  return photoCanvas(wallPhoto(textureId)) ?? proceduralWall(textureId, color);
+}
+
+/** A wall's photo with its surface maps, or its procedural fallback without maps. */
+export function getWallSurface(textureId: string, color: string): TextureSurface | null {
+  const surface = photoSurface(wallPhoto(textureId));
+  if (surface) return surface;
+  const canvas = proceduralWall(textureId, color);
+  return canvas && { canvas, maps: null };
 }

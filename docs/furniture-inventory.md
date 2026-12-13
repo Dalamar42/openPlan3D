@@ -84,3 +84,14 @@ changes in quote style or formatting cannot silently remove material association
 The generated manifest remained byte-for-byte unchanged after this refactor.
 Catalog verification, the catalog asset regression, zero-warning Svelte checks
 and the production build passed on September 10, 2026.
+
+## Surface map provenance
+
+Each colour texture now has a normal map and an AO/roughness map, 40 files in
+all. `tooling/texture-maps.py` derives them from the official ambientCG 1K-JPG
+archive of the credited asset. `docs/texture-provenance.json` records the SHA-256
+of each archive, of each source member and of each derived map. The manifest
+lists the maps with the status `derived-from-recorded-archive-members`. CI
+rejects a map whose bytes differ from the recorded hash, a map without a recorded
+archive, and a colour texture without both maps. The colour textures keep their
+local-credit status: their bytes were not compared to the archives.
