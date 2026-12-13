@@ -83,7 +83,7 @@ Scan a room with your iPhone and get an editable floor plan in seconds. The Open
 
 The easiest way to try openplan3d is the hosted version at **[app.openplan3d.com](https://app.openplan3d.com/)** — no install needed.
 
-To run it locally, use Node.js 24 (see `.nvmrc`) and npm:
+To run it locally, use Node.js 24, version 24.12 or later (see `.nvmrc` and `engines` in `package.json`), and npm:
 
 ```bash
 # Clone the repository

@@ -6,8 +6,11 @@ import type { APIRequestContext } from '@playwright/test';
  * the per-context IndexedDB store used to give for free. The reset endpoint is
  * gated by `OPENPLAN3D_TEST_RESET`, set only for the test server. */
 export const test = base.extend({
-  page: async ({ page, request }, use) => {
-    await request.post('/api/projects/reset');
+  page: async ({ page, request, baseURL }, use) => {
+    // SvelteKit rejects a body-less POST whose Origin is not its own, as it
+    // would a cross-site form post. A browser sends Origin; this client must too.
+    const reset = await request.post('/api/projects/reset', { headers: { origin: baseURL! } });
+    expect(reset.status(), 'store reset').toBe(204);
     await use(page);
   },
 });

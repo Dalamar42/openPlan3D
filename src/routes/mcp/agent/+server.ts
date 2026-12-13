@@ -1,17 +1,14 @@
 import { timingSafeEqual } from 'node:crypto';
 import { json } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { OPENPLAN3D_MCP_TOKEN } from '$app/env/private';
 import { handleAgentMcpMessage } from '$lib/server/agentMcp';
 import { getStore } from '$lib/server/projectApi';
 
 const MAX_BODY = 512 * 1024;
 const headers = { 'Cache-Control': 'no-store', 'Content-Type': 'application/json' };
 
-/** Constant-time bearer check. Returns false when no token is configured, so the
- * route is closed until `OPENPLAN3D_MCP_TOKEN` is set. */
-function authorized(request: Request): boolean {
-  const expected = env.OPENPLAN3D_MCP_TOKEN?.trim();
-  if (!expected) return false;
+/** Constant-time bearer check against the configured token. */
+function authorized(request: Request, expected: string): boolean {
   const header = request.headers.get('authorization') ?? '';
   const presented = header.startsWith('Bearer ') ? header.slice(7) : '';
   const a = Buffer.from(presented, 'utf8');
@@ -26,9 +23,9 @@ const rpcError = (code: number, message: string, status: number) =>
  * or a batch. Bearer-gated; mcp-server aggregates this endpoint behind the one
  * beercan-mcp front door and injects the token. */
 export async function POST({ request }: { request: Request }) {
-  const configured = env.OPENPLAN3D_MCP_TOKEN?.trim();
-  if (!configured) return rpcError(-32000, 'The project MCP endpoint is not configured.', 503);
-  if (!authorized(request)) return rpcError(-32001, 'Unauthorized', 401);
+  // The route stays closed until `OPENPLAN3D_MCP_TOKEN` is set.
+  if (!OPENPLAN3D_MCP_TOKEN) return rpcError(-32000, 'The project MCP endpoint is not configured.', 503);
+  if (!authorized(request, OPENPLAN3D_MCP_TOKEN)) return rpcError(-32001, 'Unauthorized', 401);
   if (Number(request.headers.get('content-length')) > MAX_BODY) return rpcError(-32600, 'Request too large', 413);
 
   let body: unknown;

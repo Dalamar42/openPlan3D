@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { ASSISTANT_SHARES_ENABLED, HANDOFF_BUCKET } from '$app/env/private';
 import { json } from '@sveltejs/kit';
 import { HandoffError } from './handoffQuota';
 import { HandoffStorage, HandoffStorageFailure } from './handoffStorage';
@@ -8,10 +8,10 @@ let storage: HandoffStorage | undefined;
 
 /** The share bucket client, or a 503 while the feature flag is off. */
 export function shareStorage(): HandoffStorage {
-  if (env.ASSISTANT_SHARES_ENABLED !== 'true' || !env.HANDOFF_BUCKET) {
+  if (!ASSISTANT_SHARES_ENABLED || !HANDOFF_BUCKET) {
     throw new HandoffError(503, 'Assistant sharing is not available. Export the project package and attach it instead.');
   }
-  return (storage ??= new HandoffStorage(env.HANDOFF_BUCKET, undefined, undefined, SHARE_LEDGER));
+  return (storage ??= new HandoffStorage(HANDOFF_BUCKET, undefined, undefined, SHARE_LEDGER));
 }
 
 export function shareErrorResponse(error: unknown, headers: Record<string, string>) {

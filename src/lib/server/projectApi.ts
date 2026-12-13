@@ -160,9 +160,9 @@ let singleton: ProjectStore | undefined;
  * importing this module never touches the filesystem (SSR-safe). */
 export async function getStore(): Promise<ProjectStore> {
   if (!singleton) {
-    const { env } = await import('$env/dynamic/private');
+    const { OPENPLAN3D_DATA_DIR } = await import('$app/env/private');
     const { FsBackend } = await import('./projectStore');
-    const dir = env.OPENPLAN3D_DATA_DIR?.trim() || 'data/openplan3d';
+    const dir = OPENPLAN3D_DATA_DIR ?? 'data/openplan3d';
     singleton = new ProjectStore(new FsBackend(dir));
   }
   return singleton;
