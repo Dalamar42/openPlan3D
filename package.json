@@ -10,6 +10,9 @@
 		"url": "https://github.com/theLodgeBots/open3dFloorplan.git"
 	},
 	"type": "module",
+	"engines": {
+		"node": ">=24.12"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
@@ -28,20 +31,20 @@
 	},
 	"devDependencies": {
 		"@playwright/test": "1.63.0",
-		"@sveltejs/adapter-auto": "^7.0.0",
-		"@sveltejs/adapter-node": "^5.5.7",
-		"@sveltejs/kit": "^2.70.3",
-		"@sveltejs/vite-plugin-svelte": "^6.2.4",
-		"@tailwindcss/vite": "^4.1.18",
+		"@sveltejs/adapter-auto": "^10.0.0",
+		"@sveltejs/adapter-node": "^6.0.7",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@tailwindcss/vite": "^4.3.5",
 		"@types/three": "^0.182.0",
 		"fake-indexeddb": "^6.2.5",
-		"firebase": "^12.18.0",
-		"svelte": "^5.57.0",
-		"svelte-check": "^4.3.6",
-		"tailwindcss": "^4.1.18",
+		"firebase": "^13.5.0",
+		"svelte": "^5.61.0",
+		"svelte-check": "^4.8.0",
+		"tailwindcss": "^4.3.5",
 		"three": "^0.182.0",
-		"typescript": "^5.9.3",
-		"vite": "^7.3.6",
+		"typescript": "^6.0.3",
+		"vite": "^8.0.12",
 		"vitest": "^5.0.0"
 	},
 	"dependencies": {
@@ -52,10 +55,5 @@
 		"svg-pathdata": "6.0.3",
 		"three-gpu-pathtracer": "0.0.24",
 		"three-mesh-bvh": "0.9.10"
-	},
-	"overrides": {
-		"@sveltejs/kit": {
-			"cookie": "^0.7.2"
-		}
 	}
 }

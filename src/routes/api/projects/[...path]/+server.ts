@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { OPENPLAN3D_TEST_RESET } from '$app/env/private';
 import { dispatch, getStore, segmentsOf } from '$lib/server/projectApi';
 import type { RequestHandler } from './$types';
 
@@ -11,7 +11,7 @@ const handle: RequestHandler = async ({ request, params }) => {
   // Test-only library wipe, gated by an env flag the production deploy never
   // sets. It gives the browser suite an empty store per test.
   if (segments.length === 1 && segments[0] === 'reset') {
-    if (env.OPENPLAN3D_TEST_RESET !== 'true') return new Response(null, { status: 404 });
+    if (!OPENPLAN3D_TEST_RESET) return new Response(null, { status: 404 });
     if (request.method !== 'POST') return new Response(null, { status: 405 });
     await store.clear();
     return new Response(null, { status: 204 });

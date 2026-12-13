@@ -6,7 +6,7 @@
   import { openProject } from '$lib/services/projectOpening';
   import ImportError from '$lib/components/ImportError.svelte';
   import { goto } from '$app/navigation';
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
   import { createDefaultProject } from '$lib/stores/project';
   import { houseTemplates } from '$lib/utils/houseTemplates';
 
@@ -37,7 +37,7 @@
       const project = await openProject(create, 'new', openingLifetime.signal);
       if (!project) return;
       markSeen();
-      goto(`${base}/editor?id=${encodeURIComponent(project.id)}`);
+      goto(resolve(`/editor?id=${encodeURIComponent(project.id)}`));
     } catch (error) { importError = error instanceof Error ? error.message : $t('welcome.projectFailed'); }
   }
 
@@ -67,7 +67,7 @@
       }, 'import', openingLifetime.signal);
       if (!project) return;
       markSeen();
-      goto(`${base}/editor?id=${encodeURIComponent(project.id)}`);
+      goto(resolve(`/editor?id=${encodeURIComponent(project.id)}`));
     } catch (error) {
       const message = error instanceof Error ? error.message : $t('welcome.fileFailed');
       importError = message.includes('No project was imported.') ? message : `${message} ${$t('welcome.noImport')}`;

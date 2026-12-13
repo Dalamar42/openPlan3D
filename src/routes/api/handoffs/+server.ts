@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { HANDOFF_BUCKET, HANDOFF_UPLOADS_ENABLED } from '$app/env/private';
 import { json } from '@sveltejs/kit';
 import { HandoffError } from '$lib/server/handoffQuota';
 import { HandoffStorage, HandoffStorageFailure } from '$lib/server/handoffStorage';
@@ -10,7 +10,7 @@ let minute = -1, requests = 0;
 export async function POST({ request }: { request: Request }) {
   const headers: Record<string, string> = { 'Cache-Control': 'no-store' };
   try {
-    if (env.HANDOFF_UPLOADS_ENABLED !== 'true' || !env.HANDOFF_BUCKET) {
+    if (!HANDOFF_UPLOADS_ENABLED || !HANDOFF_BUCKET) {
       throw new HandoffError(503, 'Link sharing is unavailable. Use Export Editable Plan (JSON) instead.');
     }
     // Cheap process-local guard protects parsing and quota-ledger requests.
@@ -18,7 +18,7 @@ export async function POST({ request }: { request: Request }) {
     const currentMinute = Math.floor(Date.now() / 60_000);
     if (minute !== currentMinute) { minute = currentMinute; requests = 0; }
     if (++requests > 30) throw new HandoffError(429, 'Link sharing is busy. Use Export Editable Plan (JSON), or try again later.', 60);
-    storage ??= new HandoffStorage(env.HANDOFF_BUCKET);
+    storage ??= new HandoffStorage(HANDOFF_BUCKET);
     return json(await uploadHandoff(request, storage), { status: 201, headers });
   } catch (error) {
     const known = error instanceof HandoffError;

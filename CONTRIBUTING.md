@@ -6,7 +6,7 @@ requirements are tracked separately in NEXT.
 
 ## Local setup
 
-Use Node.js 24, as specified in [.nvmrc](.nvmrc), and npm:
+Use Node.js 24 ([.nvmrc](.nvmrc)), version 24.12 or later (`engines` in package.json), and npm:
 
 ```sh
 npm ci
